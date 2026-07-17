@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanPro - Entreprise de Nettoyage Professionnel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * {
+        font-family: 'Outfit', sans-serif;
+        scroll-behavior: smooth;
+    }
+    
+    .gradient-bg {
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #10b981 100%);
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.3);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px 0 rgba(14, 165, 233, 0.4);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px 0 rgba(14, 165, 233, 0.5);
+    }
+    
+    .btn-secondary {
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: rgba(14, 165, 233, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .float-animation {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .before-after {
+        position: relative;
+        overflow: hidden;
+        cursor: col-resize;
+    }
+    
+    .before-after .after-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        border-right: 3px solid white;
+    }
+    
+    .before-after .slider-button {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        pointer-events: none;
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background: #0ea5e9;
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+        width: 100%;
+    }
+    
+    .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .mobile-menu.active {
+        max-height: 600px;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+    
+    .stars {
+        color: #fbbf24;
+    }
+    
+    .badge-new {
+        background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .85; }
+    }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<!-- Top Bar Contact -->
+<div class="bg-gray-900 text-white py-2 hidden md:block">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center text-sm">
+            <div class="flex gap-6">
+                <a href="tel:+33780847010" class="flex items-center gap-2 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>07 80 84 70 10</span>
+                </a>
+                <a href="mailto:quentinminetandco@gmail.com" class="flex items-center gap-2 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>quentinminetandco@gmail.com</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-clock"></i>
+                <span>Lun - Ven : 8h - 19h | Sam : 9h - 17h</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="fixed w-full top-0 md:top-10 z-50 glass-effect shadow-sm">
+    <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-sparkles text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">CleanPro</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#accueil" class="nav-link text-gray-700 hover:text-sky-600 font-medium">Accueil</a>
+                <a href="#services" class="nav-link text-gray-700 hover:text-sky-600 font-medium">Services</a>
+                <a href="#agents-ia" class="nav-link text-gray-700 hover:text-sky-600 font-medium">Nos Agents IA</a>
+                <a href="#realisations" class="nav-link text-gray-700 hover:text-sky-600 font-medium">Réalisations</a>
+                <a href="#contact" class="btn-primary text-white px-6 py-2.5 rounded-xl font-semibold">Devis Gratuit</a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 p-2">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="mobile-menu md:hidden pb-4">
+            <div class="py-3 border-b border-gray-200 mb-3">
+                <a href="tel:+33780847010" class="flex items-center gap-2 text-sky-600 font-semibold py-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>07 80 84 70 10</span>
+                </a>
+                <a href="mailto:quentinminetandco@gmail.com" class="flex items-center gap-2 text-sky-600 font-semibold py-2">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>quentinminetandco@gmail.com</span>
+                </a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="#accueil" class="text-gray-700 hover:text-sky-600 font-medium py-2">Accueil</a>
+                <a href="#services" class="text-gray-700 hover:text-sky-600 font-medium py-2">Services</a>
+                <a href="#agents-ia" class="text-gray-700 hover:text-sky-600 font-medium py-2">Nos Agents IA</a>
+                <a href="#pourquoi" class="text-gray-700 hover:text-sky-600 font-medium py-2">À propos</a>
+                <a href="#realisations" class="text-gray-700 hover:text-sky-600 font-medium py-2">Réalisations</a>
+                <a href="#contact" class="btn-primary text-white px-6 py-3 rounded-xl font-semibold text-center">Devis Gratuit</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="accueil" class="pt-32 md:pt-44 pb-20 lg:pt-48 lg:pb-32 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+        <div class="absolute top-20 right-20 w-96 h-96 gradient-bg rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-40 w-72 h-72 bg-emerald-400 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-sky-50 text-sky-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Entreprise certifiée depuis 2015</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                    Votre espace <span class="gradient-text">impeccable</span>,
+                    notre mission
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed">
+                    Nettoyage intérieur, extérieur, véhicules et fin de chantier. Des experts à votre service pour un résultat éclatant garanti, avec des produits respectueux de l'environnement.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+                    <a href="#contact" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Demander un devis gratuit
+                    </a>
+                    <a href="tel:+33780847010" class="btn-secondary border-2 border-sky-600 text-sky-600 px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        07 80 84 70 10
+                    </a>
+                </div>
+                
+                <div class="flex flex-wrap gap-6 justify-center lg:justify-start items-center text-sm text-gray-600">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-emerald-500 text-xl"></i>
+                        <span class="font-medium">Devis sous 48h</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-emerald-500 text-xl"></i>
+                        <span class="font-medium">Sans engagement</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-emerald-500 text-xl"></i>
+                        <span class="font-medium">Satisfaction garantie</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative hidden lg:block">
+                <div class="float-animation">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=80" alt="Service de nettoyage professionnel" class="rounded-3xl shadow-2xl">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-star text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-900">4.9/5</div>
+                            <div class="text-sm text-gray-600">+500 avis clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Nos Services</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-4">
+                Des solutions de nettoyage <span class="gradient-text">complètes</span>
+            </h2>
+            <p class="text-lg text-gray-600">
+                Particuliers ou professionnels, nous nous adaptons à tous vos besoins avec des prestations sur mesure
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div class="card-hover bg-gradient-to-br from-sky-50 to-white p-8 rounded-2xl border border-sky-100">
+                <div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-sky-200">
+                    <i class="fa-solid fa-house-chimney text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Nettoyage Intérieur</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Maisons, appartements, bureaux. Dépoussiérage, sols, vitres, sanitaires, cuisines. Intervention ponctuelle ou régulière.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-sky-500"></i>
+                        <span>Grand ménage de printemps</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-sky-500"></i>
+                        <span>Entretien hebdomadaire</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-hover bg-gradient-to-br from-emerald-50 to-white p-8 rounded-2xl border border-emerald-100">
+                <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-200">
+                    <i class="fa-solid fa-tree text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Nettoyage Extérieur</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Terrasses, façades, allées, toitures. Nettoyage haute pression, démoussage, enlèvement des déchets verts.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-emerald-500"></i>
+                        <span>Démoussage toiture</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-emerald-500"></i>
+                        <span>Karcher haute pression</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-hover bg-gradient-to-br from-cyan-50 to-white p-8 rounded-2xl border border-cyan-100">
+                <div class="w-16 h-16 bg-cyan-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-200">
+                    <i class="fa-solid fa-car text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Nettoyage Voiture</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Lavage intérieur et extérieur de tous véhicules. Aspiration, shampoing sièges, lustrage, traitement carrosserie.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-cyan-500"></i>
+                        <span>Lavage à domicile</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-cyan-500"></i>
+                        <span>Décontamination</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100">
+                <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-200">
+                    <i class="fa-solid fa-helmet-safety text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Fin de Chantier</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Remise en état après travaux. Évacuation gravats, dépoussiérage complet, nettoyage vitres, mise en propreté finale.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-blue-500"></i>
+                        <span>Particuliers & Pro BTP</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-check text-blue-500"></i>
+                        <span>Intervention rapide</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pourquoi Nous Choisir -->
+<section id="pourquoi" class="py-20 bg-gradient-to-br from-gray-50 to-sky-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Pourquoi CleanPro</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-6">
+                    L'excellence au service de <span class="gradient-text">votre propreté</span>
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Depuis 2015, nous mettons notre expertise et notre passion au service des particuliers et professionnels avec une seule priorité : votre satisfaction.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-user-tie text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Équipe 100% Professionnelle</h3>
+                            <p class="text-gray-600">Agents formés, assurés et équipés de matériel professionnel. Discrétion et efficacité garanties.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-leaf text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Produits Éco-Responsables</h3>
+                            <p class="text-gray-600">Nous utilisons exclusivement des produits certifiés Ecolabel, sans danger pour votre santé et l'environnement.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Devis Gratuit sous 48h</h3>
+                            <p class="text-gray-600">Réponse rapide, transparente et sans engagement. Nous nous adaptons à votre budget et vos contraintes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-shield-heart text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Satisfaction Garantie 100%</h3>
+                            <p class="text-gray-600">Si vous n'êtes pas satisfait, nous revenons gratuitement. Votre confiance est notre priorité.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800&h=900&fit=crop&q=80" alt="Équipe de nettoyage professionnelle" class="rounded-3xl shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="flex stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="font-bold text-gray-900">4.9/5</span>
+                    </div>
+                    <p class="text-sm text-gray-600">Basé sur +500 avis vérifiés Google</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Agents IA -->
+<section id="agents-ia" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+        <div class="absolute top-10 left-10 w-72 h-72 gradient-bg rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-emerald-400 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="inline-flex items-center gap-2 badge-new text-white px-4 py-2 rounded-full text-sm font-bold mb-4">
+                <i class="fa-solid fa-robot"></i>
+                <span>Nouveau</span>
+            </div>
+            <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider block mb-2">Innovation CleanPro</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-4">
+                Nos <span class="gradient-text">Agents IA</span> à votre service
+            </h2>
+            <p class="text-lg text-gray-600">
+                Une technologie de pointe pour un service client exceptionnel. Nos agents intelligents travaillent 24/7 pour vous offrir la meilleure expérience.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="card-hover bg-gradient-to-br from-sky-50 to-white p-8 rounded-2xl border border-sky-100 relative">
+                <div class="absolute -top-3 -right-3 bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    24/7
+                </div>
+                <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                    <i class="fa-solid fa-magnifying-glass-chart text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Agent Prospection</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Notre IA analyse automatiquement vos besoins et vous propose les meilleures solutions. Identification proactive des surfaces à traiter.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-sky-500"></i>
+                        <span>Analyse instantanée</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-sky-500"></i>
+                        <span>Suggestions personnalisées</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-hover bg-gradient-to-br from-emerald-50 to-white p-8 rounded-2xl border border-emerald-100 relative">
+                <div class="absolute -top-3 -right-3 bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    IA
+                </div>
+                <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-200">
+                    <i class="fa-solid fa-file-invoice-dollar text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Agent Devis</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Recevez votre devis personnalisé en quelques minutes. Notre IA calcule le prix exact selon votre surface, vos besoins et vos contraintes.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-emerald-500"></i>
+                        <span>Devis en 15 min chrono</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-emerald-500"></i>
+                        <span>Prix transparent garanti</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-hover bg-gradient-to-br from-cyan-50 to-white p-8 rounded-2xl border border-cyan-100 relative">
+                <div class="absolute -top-3 -right-3 bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    Auto
+                </div>
+                <div class="w-16 h-16 bg-cyan-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-200">
+                    <i class="fa-solid fa-comments text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Agent Suivi</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Relance automatique des prospects, qualification des demandes et suivi client personnalisé. Ne manquez plus aucune opportunité.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-cyan-500"></i>
+                        <span>Réponse instantanée</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-cyan-500"></i>
+                        <span>Suivi personnalisé</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-12 bg-gradient-to-r from-sky-500 to-emerald-500 rounded-2xl p-8 md:p-12 text-white text-center">
+            <div class="max-w-3xl mx-auto">
+                <i class="fa-solid fa-rocket text-4xl mb-4"></i>
+                <h3 class="text-2xl md:text-3xl font-bold mb-4">La technologie au service de votre propreté</h3>
+                <p class="text-lg mb-6 text-white/90">
+                    Grâce à nos agents IA, bénéficiez d'un service ultra-réactif et d'un devis personnalisé en un temps record. Disponible 24h/24, 7j/7.
+                </p>
+                <a href="#contact" class="inline-flex items-center gap-2 bg-white text-sky-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all shadow-xl">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Tester notre IA maintenant
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Réalisations Avant/Après -->
+<section id="realisations" class="py-20 bg-gradient-to-br from-gray-50 to-sky-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Nos Réalisations</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-4">
+                Résultats <span class="gradient-text">avant / après</span>
+            </h2>
+            <p class="text-lg text-gray-600">
+                Découvrez la transformation de nos interventions. Déplacez le curseur pour voir la différence
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Cuisine complète</h3>
+                    <p class="text-gray-600 text-sm">Nettoyage en profondeur après déménagement</p>
+                </div>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1595814433015-e6f5ce69614e?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1596206521880-0f853-200?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Terrasse extérieure</h3>
+                    <p class="text-gray-600 text-sm">Démoussage et karcher haute pression</p>
+                </div>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1600705722908-bab1e61c0b4e?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Véhicule complet</h3>
+                    <p class="text-gray-600 text-sm">Intérieur + extérieur avec lustrage</p>
+                </div>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Salle de bain</h3>
+                    <p class="text-gray-600 text-sm">Détartrage et désinfection complète</p>
+                </div>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Fin de chantier</h3>
+                    <p class="text-gray-600 text-sm">Évacuation gravats et mise en propreté</p>
+                </div>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden shadow-lg card-hover">
+                <div class="before-after h-80 bg-gray-200" data-before="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&h=800&fit=crop&q=80" data-after="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=800&fit=crop&q=80">
+                    <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Avant</div>
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-sm font-semibold z-10">Après</div>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Façade immeuble</h3>
+                    <p class="text-gray-600 text-sm">Nettoyage haute pression professionnel</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Témoignages -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Témoignages</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-4">
+                Ce que disent <span class="gradient-text">nos clients</span>
+            </h2>
+            <p class="text-lg text-gray-600">
+                Plus de 500 clients satisfaits nous font confiance depuis 2015
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-gradient-to-br from-sky-50 to-white p-8 rounded-2xl shadow-lg card-hover border border-sky-100">
+                <div class="flex stars mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "Équipe très professionnelle et ponctuelle. Ma maison n'a jamais été aussi propre ! Je recommande vivement pour leur sérieux et la qualité du travail. Devis respecté à l'euro près."
+                </p>
+                <div class="flex items-center gap-4">
+                    <img src="https://i.pravatar.cc/100?img=5" alt="Sophie M." class="w-12 h-12 rounded-full">
+                    <div>
+                        <div class="font-bold text-gray-900">Sophie M.</div>
+                        <div class="text-sm text-gray-600">Lyon - Nettoyage maison</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-emerald-50 to-white p-8 rounded-2xl shadow-lg card-hover border border-emerald-100">
+                <div class="flex stars mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "Intervention pour fin de chantier après rénovation. Travail impeccable, évacuation des gravats, dépoussiérage parfait. Ils ont respecté les délais. Un vrai gain de temps !"
+                </p>
+                <div class="flex items-center gap-4">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Thomas D." class="w-12 h-12 rounded-full">
+                    <div>
+                        <div class="font-bold text-gray-900">Thomas D.</div>
+                        <div class="text-sm text-gray-600">Villeurbanne - Fin de chantier</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-cyan-50 to-white p-8 rounded-2xl shadow-lg card-hover border border-cyan-100">
+                <div class="flex stars mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "Ma voiture a retrouvé une seconde jeunesse ! Nettoyage intérieur complet, sièges impeccables, carrosserie brillante. Prix très correct et personnel sympathique. Je reviens !"
+                </p>
+                <div class="flex items-center gap-4">
+                    <img src="https://i.pravatar.cc/100?img=8" alt="Marie L." class="w-12 h-12 rounded-full">
+                    <div>
+                        <div class="font-bold text-gray-900">Marie L.</div>
+                        <div class="text-sm text-gray-600">Bron - Nettoyage auto</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 gradient-bg">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white max-w-3xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Prêt à retrouver un espace impeccable ?</h2>
+            <p class="text-xl mb-8 text-white/90">Obtenez votre devis gratuit et personnalisé en moins de 48h</p>
+            <a href="#contact" class="inline-flex items-center gap-2 bg-white text-sky-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all shadow-xl">
+                <i class="fa-solid fa-file-lines"></i>
+                Demander mon devis gratuit
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-5 gap-12">
+            <div class="lg:col-span-2">
+                <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Contact</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-6">
+                    Parlons de votre <span class="gradient-text">projet</span>
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Remplissez le formulaire et recevez votre devis personnalisé sous 48h. Réponse garantie, sans engagement.
+                </p>
+                
+                <div class="bg-gradient-to-r from-sky-500 to-emerald-500 text-white p-4 rounded-xl mb-8 flex items-center gap-3">
+                    <i class="fa-solid fa-robot text-2xl"></i>
+                    <div>
+                        <div class="font-bold">Réponse garantie en 15 min grâce à notre IA</div>
+                        <div class="text-sm text-white/90">Agent intelligent disponible 24/7</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-phone text-sky-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Téléphone</div>
+                            <a href="tel:+33780847010" class="text-gray-600 hover:text-sky-600">07 80 84 70 10</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-envelope text-sky-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Email</div>
+                            <a href="mailto:quentinminetandco@gmail.com" class="text-gray-600 hover:text-sky-600">quentinminetandco@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-location-dot text-sky-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Adresse</div>
+                            <div class="text-gray-600">123 Avenue de la Propreté<br>69000 Lyon, France</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-sky-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Horaires</div>
+                            <div class="text-gray-600">Lun - Ven : 8h - 19h<br>Sam : 9h - 17h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-3">
+                <form id="contact-form" class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+                    <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="nom" class="block text-sm font-semibold text-gray-700 mb-2">Nom complet *</label>
+                            <input type="text" id="nom" name="nom" required class="w-full px-4 py-3 rounded-xl border border-gray-300 transition-all" placeholder="Jean Dupont">
+                        </div>
+                        <div>
+                            <label for="telephone" class="block text-sm font-semibold text-gray-700 mb-2">Téléphone *</label>
+                            <input type="tel" id="telephone" name="telephone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 transition-all" placeholder="06 12 34 56 78">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 transition-all" placeholder="jean.dupont@email.com">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="service" class="block text-sm font-semibold text-gray-700 mb-2">Type de service *</label>
+                        <select id="service" name="service" required class="w-full px-4 py-3 rounded-xl border border-gray-300 transition-all bg-white">
+                            <option value="">Sélectionnez un service</option>
+                            <option value="interieur">Nettoyage intérieur</option>
+                            <option value="exterieur">Nettoyage extérieur</option>
+                            <option value="voiture">Nettoyage voiture</option>
+                            <option value="chantier">Fin de chantier</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Votre message *</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-xl border border-gray-300 transition-all resize-none" placeholder="Décrivez votre besoin : surface, localisation, délai souhaité..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary w-full text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Envoyer ma demande
+                    </button>
+                    
+                    <p class="text-xs text-gray-500 text-center mt-4">
+                        * Champs obligatoires. Vos données sont confidentielles et ne seront jamais partagées.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-sparkles text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white">CleanPro</span>
+                </div>
+                <p class="text-sm leading-relaxed mb-4">
+                    Votre partenaire de confiance pour tous vos besoins de nettoyage depuis 2015. Qualité, écologie et satisfaction garantie.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Nos Services</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#services" class="hover:text-sky-400 transition-colors">Nettoyage intérieur</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition-colors">Nettoyage extérieur</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition-colors">Nettoyage voiture</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition-colors">Fin de chantier</a></li>
+                    <li><a href="#agents-ia" class="hover:text-sky-400 transition-colors">Agents IA</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Zones d'intervention</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>Lyon et agglomération</li>
+                    <li>Villeurbanne</li>
+                    <li>Bron, Caluire</li>
+                    <li>Rhône-Alpes sur devis</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Contact</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-sky-400"></i>
+                        <a href="tel:+33780847010" class="hover:text-sky-400 transition-colors">07 80 84 70 10</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-sky-400"></i>
+                        <a href="mailto:quentinminetandco@gmail.com" class="hover:text-sky-400 transition-colors break-all">quentinminetandco@gmail.com</a>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-sky-400 mt-1"></i>
+                        <span>123 Avenue de la Propreté<br>69000 Lyon</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <div>© 2024 CleanPro. Tous droits réservés.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-sky-400 transition-colors">Mentions légales</a>
+                <a href="#" class="hover:text-sky-400 transition-colors">Politique de confidentialité</a>
+                <a href="#" class="hover:text-sky-400 transition-colors">CGV</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl transform scale-95 transition-all">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-emerald-600 text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Demande envoyée !</h3>
+            <p class="text-gray-600 mb-6">Merci pour votre message. Notre agent IA analyse votre demande. Vous serez recontacté sous 15 minutes pour votre devis personnalisé.</p>
+            <button id="close-modal" class="btn-primary text-white px-8 py-3 rounded-xl font-semibold">
+                Parfait, merci !
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+    });
+    
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-xmark');
+        });
+    });
+    
+    // Smooth Scroll with offset for fixed header
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && href.length > 1) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerOffset = 120;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+    
+    // Before/After Slider
+    document.querySelectorAll('.before-after').forEach(container => {
+        const beforeUrl = container.dataset.before;
+        const afterUrl = container.dataset.after;
+        
+        // Create before image
+        const beforeImg = document.createElement('img');
+        beforeImg.src = beforeUrl;
+        beforeImg.className = 'w-full h-full object-cover';
+        beforeImg.alt = 'Avant nettoyage';
+        container.appendChild(beforeImg);
+        
+        // Create after image container
+        const afterContainer = document.createElement('div');
+        afterContainer.className = 'after-img';
+        afterContainer.style.cssText = 'position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden;border-right:3px solid white;';
+        const afterImg = document.createElement('img');
+        afterImg.src = afterUrl;
+        afterImg.className = 'h-full object-cover';
+        afterImg.style.width = container.offsetWidth + 'px';
+        afterImg.alt = 'Après nettoyage';
+        afterContainer.appendChild(afterImg);
+        container.appendChild(afterContainer);
+        
+        // Create slider button
+        const sliderBtn = document.createElement('div');
+        sliderBtn.className = 'slider-button';
+        sliderBtn.innerHTML = '<i class="fa-solid fa-arrows-left-right text-sky-600"></i>';
+        container.appendChild(sliderBtn);
+        
+        let isDragging = false;
+        
+        const updateSlider = (clientX) => {
+            const rect = container.getBoundingClientRect();
+            let x = clientX - rect.left;
+            x = Math.max(0, Math.min(x, rect.width));
+            const percent = (x / rect.width) * 100;
+            
+            afterContainer.style.width = percent + '%';
+            sliderBtn.style.left = percent + '%';
+        };
+        
+        container.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            updateSlider(e.clientX);
+        });
+        
+        container.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            updateSlider(e.touches[0].clientX);
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) updateSlider(e.clientX);
+        });
+        
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) updateSlider(e.touches[0].clientX);
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+        
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+        
+        // Update on resize
+        window.addEventListener('resize', () => {
+            afterImg.style.width = container.offsetWidth + 'px';
+        });
+    });
+    
+    // Form Submission
+    const form = document.getElementById('contact-form');
+    const modal = document.getElementById('success-modal');
+    const closeModal = document.getElementById('close-modal');
+    
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Simulate form submission
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+            modal.querySelector('.transform').classList.remove('scale-95');
+            modal.querySelector('.transform').classList.add('scale-100');
+        }, 10);
+        
+        form.reset();
+    });
+    
+    closeModal.addEventListener('click', () => {
+        modal.querySelector('.transform').classList.remove('scale-100');
+        modal.querySelector('.transform').classList.add('scale-95');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 300);
+    });
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal.click();
+        }
+    });
+    
+    // Header shadow on scroll
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 10) {
+            header.classList.add('shadow-md');
+        } else {
+            header.classList.remove('shadow-md');
+        }
+    });
+</script>
+
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
